@@ -1,4 +1,4 @@
 local set = vim.opt_local
 
 set.shiftwidth = 4
-set.tabstop = 
+set.tabstop = 4
