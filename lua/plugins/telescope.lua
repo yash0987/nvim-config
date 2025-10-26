@@ -7,6 +7,20 @@ return {
 			{ 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' }
 		},
 		config = function ()
+			-- Below confige need fzf installed
+			-- require("telescope").setup {
+			-- 	pickers = {
+			-- 		find_files = {
+			-- 			theme = "ivy"
+			-- 		}
+			-- 	},
+			-- 	extensions = {
+			-- 		fzf = {}
+			-- 	}
+			-- }
+			--
+			-- require("telescope").load_extension("fzf")
+
 			vim.keymap.set("n", "<space>fd", require('telescope.builtin').find_files)
 			vim.keymap.set("n", "<space>en",
 			function ()
