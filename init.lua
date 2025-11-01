@@ -45,12 +45,38 @@ vim.keymap.set("i", "<C-h>", "<C-W>", {
 	silent = true,
 })
 
+local win_state = {
+	win = -1,
+	buf = -1
+}
+
 vim.keymap.set("n", "<leader>st", function()
-	vim.cmd.vnew()
-	vim.cmd.terminal()
-	vim.cmd.wincmd("J")
-	vim.api.nvim_win_set_height(0, 15)
-end)
+	if not vim.api.nvim_win_is_valid(win_state.win) then
+		local buf = win_state.buf
+		local win = win_state.win
+		local height = math.floor(vim.o.lines * 0.4)
+		local win_config = {
+			win = 0,
+			split = "below",
+			height = height
+		}
+
+		if not vim.api.nvim_buf_is_valid(win_state.buf) then
+			buf = vim.api.nvim_create_buf(false, true)
+		end
+
+		if not vim.api.nvim_win_is_valid(win_state.win) then
+			win = vim.api.nvim_open_win(buf, true, win_config)
+		end
+
+		win_state = { buf = buf, win = win }
+		if vim.bo[win_state.buf].buftype ~= 'terminal' then
+			vim.cmd.terminal()
+		end
+	else
+		vim.api.nvim_win_hide(win_state.win)
+	end
+end, {})
 
 vim.api.nvim_create_autocmd('TermOpen', {
 	group = vim.api.nvim_create_augroup('custom-term-open', { clear = true }),
