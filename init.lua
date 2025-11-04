@@ -14,7 +14,7 @@ vim.api.nvim_set_hl(0, "Folded", { bg = "none" })
 vim.opt.mouse = ''
 
 -- to keep cursor fat in all modes
-vim.opt.guicursor = "n-v-c:block,i:block"
+vim.opt.guicursor = "n-v-c-i:block"
 
 vim.opt.number = true
 vim.opt.relativenumber = true
@@ -26,6 +26,19 @@ vim.opt.wrap = false
 
 -- to copy the text to the system clipboard and paste it outside Vim
 vim.opt.clipboard = "unnamedplus"
+
+-- to avoid toggling of sign column
+vim.opt.signcolumn = "yes:1"
+
+-- to keep minimal screen lines from above and below during scroll except start and end of file
+vim.opt.scrolloff = 8
+
+-- Best search settings :)
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+
+vim.opt.cursorline = true
+vim.opt.cursorlineopt = "number"
 
 vim.g.mapleader = " "
 vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
