@@ -49,6 +49,10 @@ vim.keymap.set("n", "<C-v>", "<C-q>")
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
 
+-- to move lines in visual mode
+vim.keymap.set("v", "<C-j>", ":m '>+1<CR>gv=gv")
+vim.keymap.set("v", "<C-k>", ":m '<-2<CR>gv=gv")
+
 -- close terminal
 vim.keymap.set("t", "<C-[>", "<C-\\><C-n>")
 
