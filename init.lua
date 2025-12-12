@@ -5,6 +5,11 @@ require("config.lazy")
 -- use gcc for treesitter, fallback to zig if needed.
 require ('nvim-treesitter.install').compilers = { 'gcc', 'zig' }
 
+-- you can disable virtual text to reduce clutter, showing only virtual lines
+vim.diagnostic.config({
+    virtual_lines = true,
+})
+
 vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
 vim.api.nvim_set_hl(0, "NormalNC", { bg = "none" })
 vim.api.nvim_set_hl(0, "SignColumn", { bg = "none" })
